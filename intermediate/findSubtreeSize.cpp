@@ -13,3 +13,29 @@ public:
                 int x = stack.back();
                 stack.pop_back();
                 if(x >= 0){
+                    int c = s[x] - 'a';
+                    above[x] = last[c];
+                    last[c] = x;
+                    stack.push_back(~x);
+                    stack.insert(stack.end(), children[x].begin(), children[x].end());
+
+            }else{
+                x = ~x;
+                last[s[x] - 'a'] = above[x];
+                if(x)
+                    size[above[x] >= 0 ? above[x] : parent[x]] += size[x];
+
+            }
+            }
+        
+            return size;
+        
+    }
+};
+inline auto init = [] (){
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    std::cout.tie(nullptr);
+    return 'c';
+
+}();
