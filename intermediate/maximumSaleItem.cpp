@@ -12,3 +12,21 @@ public:
         vector<pair<int, int>>worth;
         for(auto& item:items)
             if(item[1] < 2 * cheapest)worth.emplace_back(item[1], item[0]);
+
+        priority_queue heap(greater<>(), std::move(worth));
+        int copies = 0;
+        while(!heap.empty() && heap.top().first <= budget){
+            auto[price, factor] = heap.top();
+            heap.pop();
+            if(deals[factor] < 0)
+                for(int multiple = factor; multiple <= n ; multiple += factor)
+                    deals[factor] += have[multiple];
+
+            int pairs = min(deals[factor], budget / price);
+            copies += 2 * pairs;
+            budget -= pairs * price;
+        }
+        return copies + budget / cheapest;
+        
+    }
+};
