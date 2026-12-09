@@ -1,0 +1,8 @@
+class Solution {
+public:
+    int minimumBuckets(string hamsters) {
+        const int n = hamsters.size();
+        int buckets = 0;
+
+        for (int i = 0; i < n; ++i) {
+            if (hamsters[i] != 'H') continue;
