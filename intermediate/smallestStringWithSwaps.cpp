@@ -16,3 +16,11 @@ public:
             parent[py] = px;
             if (rank[px] == rank[py]) rank[px]++;
         };
+        for (auto& p : pairs) unite(p[0], p[1]);
+        unordered_map<int, vector<char>> chars;
+        unordered_map<int, vector<int>> indices;
+        for (int i = 0; i < n; i++) {
+            int root = find(i);
+            chars[root].push_back(s[i]);
+            indices[root].push_back(i);
+        }
