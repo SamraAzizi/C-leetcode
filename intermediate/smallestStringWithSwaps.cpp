@@ -7,7 +7,6 @@ public:
         function<int(int)> find = [&](int x) {
             if (parent[x] != x) parent[x] = find(parent[x]);
             return parent[x];
-
         };
         auto unite = [&](int x, int y) {
             int px = find(x), py = find(y);
@@ -24,3 +23,12 @@ public:
             chars[root].push_back(s[i]);
             indices[root].push_back(i);
         }
+        for (auto& [root, ch] : chars) {
+            sort(ch.begin(), ch.end());
+            auto& idx = indices[root];
+            sort(idx.begin(), idx.end());
+            for (int i = 0; i < ch.size(); i++) s[idx[i]] = ch[i];
+        }
+        return s;
+    }
+};
