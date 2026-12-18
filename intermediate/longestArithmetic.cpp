@@ -5,3 +5,10 @@ public:
         vector<double> d(m, NAN);  // sentinels
         for (int j = 1; j < n; j++)
             d[j] = nums[j] - nums[j - 1];
+            vector<int> left(m, 1), right(m, 1);
+        for (int j = 1; j < m; j++)
+            if (d[j] == d[j - 1])
+                left[j] = left[j - 1] + 1;
+        for (int j = m - 2; j >= 0; j--)
+            if (d[j] == d[j + 1])
+                right[j] = right[j + 1] + 1;
